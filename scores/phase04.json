@@ -1,0 +1,62 @@
+{
+  "phase": 4,
+  "title": "Building MLPs with the Keras Sequential API",
+  "notebook": "04_phase4_keras_sequential.ipynb",
+  "checks_passed": 8,
+  "checks_total": 8,
+  "score": 100.0,
+  "checks": [
+    {
+      "check": "Fashion MNIST loaded; validation = first 5 000 training images; pixels scaled to 0\u20131; class_names defined; first image of the training set identified (Ankle boot)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Sequential 784\u2192300\u2192100\u219210 built; per-layer parameter counts verified by hand (inputs \u00d7 neurons + neurons)",
+      "passed": true,
+      "detail": "266,610 parameters"
+    },
+    {
+      "check": "sparse vs categorical vs binary cross-entropy explained and verified numerically; label-format conversion with to_categorical/argmax",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Compiled with SGD(learning_rate=0.01) set explicitly (default of 'sgd' verified to be 0.01)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Trained 30 epochs with validation data; loss/accuracy curves plotted; diagnosis written from the numbers",
+      "passed": true,
+      "detail": "the gap is small but validation stalled \u2192 capacity or optimi"
+    },
+    {
+      "check": "Model reaches a sensible accuracy (validation \u2265 85 %) \u2014 better than the ~83 % linear baseline",
+      "passed": true,
+      "detail": "val acc 0.8892"
+    },
+    {
+      "check": "Evaluated on the test set once; predictions on 9 test images compared with true labels",
+      "passed": true,
+      "detail": "test accuracy 0.8769"
+    },
+    {
+      "check": "California Housing regression MLP (Dense 30 \u2192 1, MSE, standardised inputs) trained and compared with Task 1-style baselines on test MSE",
+      "passed": true,
+      "detail": "{'Keras MLP (30 \u2192 1, SGD 1e-3, 40 epochs)': 0.4262, 'Linear regression (Task 1-style baseline)': 0.4912, 'Random forest, 200 trees (Task 1-style baseline)': 0.2481}"
+    }
+  ],
+  "metrics": {
+    "fashion baseline val acc (epoch 30)": 0.8892,
+    "fashion baseline train acc (epoch 30)": 0.9196,
+    "fashion baseline TEST accuracy": 0.8769,
+    "fashion baseline TEST loss": 0.3456,
+    "fashion baseline seconds (30 epochs)": 237.4,
+    "housing TEST MSE | MLP": 0.4262,
+    "housing TEST MSE | linear": 0.4912,
+    "housing TEST MSE | random forest": 0.2481,
+    "diagnosis": "the gap is small but validation stalled \u2192 capacity or optimisation limit"
+  },
+  "saved_at": "2026-10-16 07:12:19"
+}

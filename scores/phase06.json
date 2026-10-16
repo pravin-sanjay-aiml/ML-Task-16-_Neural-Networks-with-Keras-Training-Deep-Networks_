@@ -1,0 +1,98 @@
+{
+  "phase": 6,
+  "title": "Unstable Gradients, Normalization & Transfer Learning",
+  "notebook": "06_phase6_unstable_gradients.ipynb",
+  "checks_passed": 9,
+  "checks_total": 9,
+  "score": 100.0,
+  "checks": [
+    {
+      "check": "Vanishing gradients measured: 10-layer sigmoid net, Normal(0,1) vs Glorot vs He \u2014 saturation and per-layer gradient norms",
+      "passed": true,
+      "detail": "top/bottom gradient ratio 4.0e+00 (Normal) vs 1.0e+05 (Glorot)"
+    },
+    {
+      "check": "Normal(0,1) init saturates more units than Glorot (the Glorot\u2013Bengio effect)",
+      "passed": true,
+      "detail": "53% vs 0% saturated"
+    },
+    {
+      "check": "Initialisation table (Glorot/He/LeCun \u2194 activations, \u03c3\u00b2) written and Keras initialisers verified against theory (< 5 % error)",
+      "passed": true,
+      "detail": "{'glorot_normal': 0.002, 'he_normal': 0.001, 'lecun_normal': 0.002}"
+    },
+    {
+      "check": "Dying-ReLU problem explained and measured; leaky ReLU / PReLU / ELU / SELU (and SELU's conditions) described",
+      "passed": true,
+      "detail": "{'relu': '87.4% dead', 'leaky_relu': '0.0% dead', 'elu': '0.0% dead'}"
+    },
+    {
+      "check": "Batch Normalization: four steps verified numerically against the Keras layer; train vs test (moving averages) behaviour shown",
+      "passed": true,
+      "detail": "max diff 4.8e-07"
+    },
+    {
+      "check": "Comparison table: baseline vs He+ELU vs +BatchNorm (both placements) vs leaky ReLU vs SELU \u2014 epochs to 85 % and validation accuracy",
+      "passed": true,
+      "detail": "{'Phase 4 baseline: Glorot + ReLU': 0.8874, 'He + ELU': 0.8824, 'He + ELU + BatchNorm (BN before activation)': 0.8732, 'He + ELU + BatchNorm (BN after activation)': 0.8786, 'He + leaky ReLU (\u03b1=0.3 default)': 0.885, 'SELU + LeCun normal + standardised inputs (no BN)': 0.8864}"
+    },
+    {
+      "check": "Gradient-clipping example [0.9, 100] worked: by value \u2192 [0.9, 1.0]; by norm \u2192 [0.00899964, 0.9999595]; direction preservation measured",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Transfer learning experiment (8\u21922 classes, 200 labels): frozen top, fine-tuned, and from-scratch compared on a 2 000-image test set",
+      "passed": true,
+      "detail": "{'transfer: frozen, new top only': 0.587, 'transfer: + fine-tune top layers (lr 1e-4)': 0.865, 'from scratch (same 200 images)': 0.935}"
+    },
+    {
+      "check": "Unsupervised pretraining and auxiliary-task pretraining described",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "metrics": {
+    "Phase 4 baseline: Glorot + ReLU | val acc @20": 0.8874,
+    "Phase 4 baseline: Glorot + ReLU | epochs to 85%": 3.0,
+    "Phase 4 baseline: Glorot + ReLU | val acc @5": 0.8662,
+    "Phase 4 baseline: Glorot + ReLU | sec/epoch": 7.91,
+    "He + ELU | val acc @20": 0.8824,
+    "He + ELU | epochs to 85%": 3.0,
+    "He + ELU | val acc @5": 0.861,
+    "He + ELU | sec/epoch": 8.52,
+    "He + ELU + BatchNorm (BN before activation) | val acc @20": 0.8732,
+    "He + ELU + BatchNorm (BN before activation) | epochs to 85%": 1.0,
+    "He + ELU + BatchNorm (BN before activation) | val acc @5": 0.8754,
+    "He + ELU + BatchNorm (BN before activation) | sec/epoch": 10.06,
+    "He + ELU + BatchNorm (BN after activation) | val acc @20": 0.8786,
+    "He + ELU + BatchNorm (BN after activation) | epochs to 85%": 1.0,
+    "He + ELU + BatchNorm (BN after activation) | val acc @5": 0.8762,
+    "He + ELU + BatchNorm (BN after activation) | sec/epoch": 13.46,
+    "He + leaky ReLU (\u03b1=0.3 default) | val acc @20": 0.885,
+    "He + leaky ReLU (\u03b1=0.3 default) | epochs to 85%": 2.0,
+    "He + leaky ReLU (\u03b1=0.3 default) | val acc @5": 0.865,
+    "He + leaky ReLU (\u03b1=0.3 default) | sec/epoch": 7.97,
+    "SELU + LeCun normal + standardised inputs (no BN) | val acc @20": 0.8864,
+    "SELU + LeCun normal + standardised inputs (no BN) | epochs to 85%": 1.0,
+    "SELU + LeCun normal + standardised inputs (no BN) | val acc @5": 0.8772,
+    "SELU + LeCun normal + standardised inputs (no BN) | sec/epoch": 7.76,
+    "gradient norm ratio top/bottom": {
+      "Normal(0,1)": 4.035814007987661,
+      "Glorot uniform": 102735.87347937199,
+      "He normal": 9842.03364964222
+    },
+    "dead unit fraction": {
+      "relu": 0.874,
+      "leaky_relu": 0.0,
+      "elu": 0.0
+    },
+    "transfer test accuracy": {
+      "transfer: frozen, new top only": 0.587,
+      "transfer: + fine-tune top layers (lr 1e-4)": 0.8655,
+      "from scratch (same 200 images)": 0.935
+    },
+    "model A val acc": 0.8733
+  },
+  "saved_at": "2026-10-16 07:29:36"
+}

@@ -1,0 +1,56 @@
+{
+  "phase": 1,
+  "title": "From Biological Neurons to the Perceptron",
+  "notebook": "01_phase1_perceptron.ipynb",
+  "checks_passed": 8,
+  "checks_total": 8,
+  "score": 100.0,
+  "checks": [
+    {
+      "check": "TLU, Heaviside/sign step functions, Perceptron, and the layer equation \u03d5(XW+b) with shapes (X: m\u00d7n, W: n\u00d7p, b: p) written and verified numerically",
+      "passed": true,
+      "detail": "X(5, 4) W(4, 3) b(3,) \u2192 (5, 3)"
+    },
+    {
+      "check": "Perceptron learning rule + relation to Hebb's rule and to SGD explained",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Perceptron convergence theorem stated and demonstrated (converges on separable data, never on non-separable data)",
+      "passed": true,
+      "detail": "separable: 2 epochs \u2192 0 errors; non-separable: 9 errors after 300 epochs"
+    },
+    {
+      "check": "From-scratch Perceptron classifies setosa vs rest perfectly",
+      "passed": true,
+      "detail": "100%"
+    },
+    {
+      "check": "sklearn Perceptron trained on iris petal features (predicts setosa for [2, 0.5])",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Perceptron \u2261 SGDClassifier(loss='perceptron', learning_rate='constant', eta0=1, penalty=None): identical coefficients and predictions",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "XOR: written impossibility argument + exhaustive search shows a single TLU never exceeds 75 %",
+      "passed": true,
+      "detail": "best 75%"
+    },
+    {
+      "check": "XOR: hand-built two-layer TLU network (OR, NAND \u2192 AND) reproduces the full truth table",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "metrics": {
+    "single-TLU best XOR accuracy": 0.75,
+    "separable epochs to converge": 2,
+    "non-separable errors per epoch (final)": 9
+  },
+  "saved_at": "2026-10-16 02:08:41"
+}

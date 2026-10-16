@@ -1,0 +1,78 @@
+{
+  "phase": 5,
+  "title": "Functional API, Saving, Callbacks & Tuning",
+  "notebook": "05_phase5_functional_callbacks_tuning.ipynb",
+  "checks_passed": 9,
+  "checks_total": 9,
+  "score": 100.0,
+  "checks": [
+    {
+      "check": "Why Sequential is not enough (non-sequential topologies, multiple inputs/outputs) explained",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Wide & Deep built with the Functional API (Input \u2192 2\u00d7Dense(30) \u2192 Concatenate([input, hidden2]) \u2192 Dense(1)) and trained",
+      "passed": true,
+      "detail": "val MSE 0.4033"
+    },
+    {
+      "check": "Multi-input + multi-output version compiled with a loss list and loss_weights, trained, evaluated (main + auxiliary)",
+      "passed": true,
+      "detail": "{'aux_output_loss': 0.557, 'loss': 0.431, 'main_output_loss': 0.417}"
+    },
+    {
+      "check": "Subclassing API model written (init/call) and its weights saved and restored exactly; whole-model save behaviour reported",
+      "passed": true,
+      "detail": "works here ONLY because we added get_config() and passed custom_objects; round-t"
+    },
+    {
+      "check": "Model saved (.h5 and .keras) and reloaded with identical predictions",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "ModelCheckpoint(save_best_only) + EarlyStopping(patience=10, restore_best_weights) + custom val/train-ratio callback run together; rollback verified",
+      "passed": true,
+      "detail": "stopped at epoch 40; checkpoint val 0.3027 = best 0.3027"
+    },
+    {
+      "check": "TensorBoard: two timestamped runs logged, scalars read back and compared; launch command given",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "RandomizedSearchCV over n_hidden, n_neurons, learning_rate (reciprocal 3e-4\u20263e-2) with SciKeras: best parameters reported",
+      "passed": true,
+      "detail": "{'learning_rate': 0.0087, 'n_hidden': 0, 'n_neurons': 21}"
+    },
+    {
+      "check": "Efficient-search libraries and the five tuning guidelines recorded",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "metrics": {
+    "wide&deep val MSE (40 ep)": 0.4033,
+    "plain sequential val MSE (40 ep)": 0.3943,
+    "early stopping epochs": 40,
+    "best val MSE with callbacks": 0.3027,
+    "TensorBoard final val loss by lr": {
+      "0.001": 0.3295,
+      "0.01": 0.3339
+    },
+    "search best params": {
+      "model__learning_rate": 0.008731907739399207,
+      "model__n_hidden": 0.0,
+      "model__n_neurons": 21.0
+    },
+    "search seconds": 69.7,
+    "search best val MSE": 0.4774,
+    "mimo val losses": {
+      "aux_output_loss": 0.5574,
+      "loss": 0.4306,
+      "main_output_loss": 0.4165
+    }
+  },
+  "saved_at": "2026-10-16 07:07:15"
+}

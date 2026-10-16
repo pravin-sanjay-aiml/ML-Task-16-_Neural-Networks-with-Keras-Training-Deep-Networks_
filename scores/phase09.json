@@ -1,0 +1,131 @@
+{
+  "phase": 9,
+  "title": "Exercises 1\u201310",
+  "notebook": "09_exercises.ipynb",
+  "checks_passed": 15,
+  "checks_total": 15,
+  "score": 100.0,
+  "checks": [
+    {
+      "check": "Ex1: spiral task replicated with 10 configs; linear-on-raw stays below 0.75 while a 3-layer net exceeds 0.9",
+      "passed": true,
+      "detail": "{'(none) logistic on x1,x2': 0.71, '1 hidden layer, 4 tanh': 0.79, '1 hidden layer, 8 tanh': 0.71, '2\u00d78 tanh': 0.7, '3\u00d78 tanh': 0.995, '3\u00d78 ReLU': 0.98, '3\u00d78 sigmoid': 0.925, '3\u00d78 tanh, lr 0.0005 (too low)': 0.71, '3\u00d78 tanh, lr 1.0 (too high)': 0.535, 'linear model + engineered features (x\u00b2, x1x2, sin)': 0.715}"
+    },
+    {
+      "check": "Ex2: hand-built XOR network (OR, NAND \u2192 AND) reproduces the truth table",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Ex2: trained 2-2-1 net solves XOR in \u22651 of 10 seeds (and the success rate is reported)",
+      "passed": true,
+      "detail": "4/10"
+    },
+    {
+      "check": "Ex3: softmax sums to 1, sigmoids do not; use-cases for binary / multilabel / multiclass written",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Ex4: lr 0.01 best of the fixed rates; very low lr barely learns; very high lr much worse",
+      "passed": true,
+      "detail": "{0.0001: np.float64(0.325), 0.01: np.float64(0.825), 1.0: np.float64(0.101), 5.0: np.float64(0.098)}"
+    },
+    {
+      "check": "Ex4: exponential lr sweep run and plotted; a reasonable lr (\u224810\u00d7 below the minimum) identified",
+      "passed": true,
+      "detail": "min at 0.153"
+    },
+    {
+      "check": "Ex5: three 20-layer variants trained and compared (BN vs SELU vs plain)",
+      "passed": true,
+      "detail": "{'20\u00d7100 ReLU + Glorot (plain)': 0.8406, '20\u00d7100 ELU + He + BatchNorm': 0.844, '20\u00d7100 SELU + LeCun (standardised)': 0.8476}"
+    },
+    {
+      "check": "Ex5: every variant learns far above chance (10 %)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Ex6: matched inits (He-ReLU, LeCun-SELU) keep layer-10 variance within 0.1\u00d7\u201310\u00d7; Glorot-tanh shrinks moderately; Normal(0,1)-tanh saturates (variance \u2248 1 means outputs stuck at \u00b11)",
+      "passed": true,
+      "detail": "{'RandomNormal + tanh': '0.95', 'glorot_normal + tanh': '0.051', 'he_normal + relu': '1.6', 'glorot_normal + relu': '0.00051', 'lecun_normal + selu': '1', 'he_normal + selu': '14'}"
+    },
+    {
+      "check": "Ex6: mismatched init (Glorot with ReLU) shrinks variance >100\u00d7 relative to He with ReLU; He with SELU grows it",
+      "passed": true,
+      "detail": "0.00051 vs 1.6"
+    },
+    {
+      "check": "Ex7: MC Dropout N=10/50/100: accuracy and time table; time grows ~linearly with N",
+      "passed": true,
+      "detail": "{1: 0.21, 10: 1.0, 50: 5.11, 100: 11.44}"
+    },
+    {
+      "check": "Ex7: averaging helps: N=100 accuracy beats a single stochastic pass (N=1) and is within 0.5 pp of N=10",
+      "passed": true,
+      "detail": "{1: 0.8631, 10: 0.8767, 50: 0.878, 100: 0.877}"
+    },
+    {
+      "check": "Ex8: 5 seeds \u00d7 three strategies measured on the 2 000-image test set; mean \u00b1 std reported",
+      "passed": true,
+      "detail": "{'frozen + new top': 0.6965, 'fine-tuned (lr 1e-4)': 0.8754, 'from scratch': 0.9276}"
+    },
+    {
+      "check": "Ex9: RandomizedSearchCV with 12 configs \u00d7 3-fold completed; best params and test accuracy reported with the budget",
+      "passed": true,
+      "detail": "best CV 0.8298, test 0.8290"
+    },
+    {
+      "check": "Ex10: both explanations \u2264 150 words (counted programmatically)",
+      "passed": true,
+      "detail": "{'a': 145, 'b': 126}"
+    }
+  ],
+  "metrics": {
+    "ex1 spiral": {
+      "(none) logistic on x1,x2": 0.71,
+      "1 hidden layer, 4 tanh": 0.79,
+      "1 hidden layer, 8 tanh": 0.71,
+      "2\u00d78 tanh": 0.7,
+      "3\u00d78 tanh": 0.995,
+      "3\u00d78 ReLU": 0.98,
+      "3\u00d78 sigmoid": 0.925,
+      "3\u00d78 tanh, lr 0.0005 (too low)": 0.71,
+      "3\u00d78 tanh, lr 1.0 (too high)": 0.535,
+      "linear model + engineered features (x\u00b2, x1x2, sin)": 0.715
+    },
+    "ex2 xor trained success": "4/10",
+    "ex4 fixed-lr val acc": {
+      "0.0001": 0.325,
+      "0.01": 0.825,
+      "1.0": 0.101,
+      "5.0": 0.098
+    },
+    "ex5 deep val acc": {
+      "20\u00d7100 ReLU + Glorot (plain)": 0.8406,
+      "20\u00d7100 ELU + He + BatchNorm": 0.844,
+      "20\u00d7100 SELU + LeCun (standardised)": 0.8476
+    },
+    "ex7 MC accuracy": {
+      "1": 0.8631,
+      "10": 0.8767,
+      "50": 0.878,
+      "100": 0.877
+    },
+    "ex7 MC seconds": {
+      "1": 0.21,
+      "10": 1.0,
+      "50": 5.11,
+      "100": 11.44
+    },
+    "ex8 transfer mean": {
+      "frozen + new top": 0.6965,
+      "fine-tuned (lr 1e-4)": 0.8754,
+      "from scratch": 0.9276
+    },
+    "ex9 best CV": 0.8298,
+    "ex9 test": 0.829
+  },
+  "saved_at": "2026-10-16 09:50:54"
+}

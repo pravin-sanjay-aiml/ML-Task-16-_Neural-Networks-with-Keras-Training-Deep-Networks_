@@ -1,0 +1,89 @@
+{
+  "phase": 8,
+  "title": "Regularization, MC Dropout & Capstone",
+  "notebook": "08_phase8_regularization_capstone.ipynb",
+  "checks_passed": 11,
+  "checks_total": 11,
+  "score": 100.0,
+  "checks": [
+    {
+      "check": "Five regularisers compared on the 10k subset with train/val gap and loss curves",
+      "passed": true,
+      "detail": "{'none': 0.8618, 'l2': 0.8542, 'l1': 0.8596, 'dropout': 0.8566, 'max-norm': 0.8416}"
+    },
+    {
+      "check": "At least one regulariser reduces the train\u2212val gap vs no regularisation",
+      "passed": true,
+      "detail": "{'none': 0.102, 'l2': 0.1, 'l1': 0.101, 'dropout': 0.037, 'max-norm': 0.077}"
+    },
+    {
+      "check": "RegularizedDense via functools.partial: every layer carries the L2 loss",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "AlphaDropout preserves mean/std better than Dropout; SELU + AlphaDropout net trained",
+      "passed": true,
+      "detail": "{'input': (-0.0008784249657765031, 1.000087857246399), 'Dropout(0.3)': (-0.00043383348383940756, 1.1961007118225098), 'AlphaDropout(0.3)': (-0.0004040820349473506, 1.000051498413086)}"
+    },
+    {
+      "check": "MCDropout subclass; N=50 MC prediction; uncertainty is higher on wrong predictions than correct ones",
+      "passed": true,
+      "detail": "0.147 vs 0.056"
+    },
+    {
+      "check": "Selective prediction: rejecting uncertain test images raises accuracy",
+      "passed": true,
+      "detail": "[(0, 0.8834), (0.1, 0.9078888888888889), (0.2, 0.9395), (0.3, 0.9704285714285714)]"
+    },
+    {
+      "check": "Capstone with EarlyStopping + ModelCheckpoint + TensorBoard + ReduceLROnPlateau trained; checkpoint saved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Ablation table: each ingredient removed once (6 rows)",
+      "passed": true,
+      "detail": "{'full capstone': 0.0, '\u2212 Batch Norm': 1.18, '\u2212 Dropout': 0.7, '\u2212 ReduceLROnPlateau': 0.02, 'ReLU + Glorot instead of ELU + He': 1.42, 'SGD+momentum instead of Nadam': -0.18}"
+    },
+    {
+      "check": "Capstone beats the Phase 4 baseline on the test set",
+      "passed": true,
+      "detail": "0.8860 vs 0.8769"
+    },
+    {
+      "check": "10 least-confident predictions shown with MC std",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Default-configuration table written",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "metrics": {
+    "reg none | val acc": 0.8618,
+    "reg none | gap": 0.1025,
+    "reg l2 | val acc": 0.8542,
+    "reg l2 | gap": 0.1002,
+    "reg l1 | val acc": 0.8596,
+    "reg l1 | gap": 0.1009,
+    "reg dropout | val acc": 0.8566,
+    "reg dropout | gap": 0.0369,
+    "reg max-norm | val acc": 0.8416,
+    "reg max-norm | gap": 0.077,
+    "ablation full capstone | val acc": 0.8886,
+    "ablation \u2212 Batch Norm | val acc": 0.9004,
+    "ablation \u2212 Dropout | val acc": 0.8956,
+    "ablation \u2212 ReduceLROnPlateau | val acc": 0.8888,
+    "ablation ReLU + Glorot instead of ELU + He | val acc": 0.9028,
+    "ablation SGD+momentum instead of Nadam | val acc": 0.8868,
+    "capstone test acc": 0.886,
+    "baseline test acc": 0.8769,
+    "mc unc wrong": 0.1474,
+    "mc unc correct": 0.056,
+    "acc after rejecting 30%": 0.9704
+  },
+  "saved_at": "2026-10-16 09:34:10"
+}

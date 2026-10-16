@@ -1,0 +1,58 @@
+{
+  "phase": 3,
+  "title": "Regression & Classification MLPs",
+  "notebook": "03_phase3_regression_classification_mlps.ipynb",
+  "checks_passed": 6,
+  "checks_total": 6,
+  "score": 100.0,
+  "checks": [
+    {
+      "check": "Regression-MLP and classification-MLP architecture tables completed (outputs, activations, losses)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Four-scenario recommendations (output activation, loss, #outputs): house price, spam/ham, spam+urgent, 10 digits",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Positive-output regression verified: softplus/ReLU never predict negative values (no-activation model does)",
+      "passed": true,
+      "detail": "{'None': 356.0, 'relu': 0.0, 'softplus': 0.0}"
+    },
+    {
+      "check": "MSE vs MAE vs Huber verified on outlier-contaminated data (MAE and Huber closer to the true line than MSE)",
+      "passed": true,
+      "detail": "{'MSE': 3.114, 'MAE': 0.055, 'Huber (\u03b4=1)': 0.098}"
+    },
+    {
+      "check": "Softmax rows sum to 1 (multiclass) while multilabel sigmoid rows do not",
+      "passed": true,
+      "detail": "multiclass 1.0000\u20261.0000; multilabel 0.00\u20262.00"
+    },
+    {
+      "check": "Binary, multilabel and multiclass MLPs trained with the matching output layer and loss",
+      "passed": true,
+      "detail": "accuracies 0.969, 0.974, 0.967"
+    }
+  ],
+  "metrics": {
+    "negative predictions by output activation": {
+      "None": 356.0,
+      "relu": 0.0,
+      "softplus": 0.0
+    },
+    "outlier fit MAE on clean test": {
+      "MSE": 3.1138,
+      "MAE": 0.0548,
+      "Huber (\u03b4=1)": 0.0977
+    },
+    "digits test accuracy (multiclass / binary / multilabel)": [
+      0.9685,
+      0.9741,
+      0.9667
+    ]
+  },
+  "saved_at": "2026-10-16 02:14:26"
+}

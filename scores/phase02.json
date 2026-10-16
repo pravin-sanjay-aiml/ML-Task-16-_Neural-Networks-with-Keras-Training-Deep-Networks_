@@ -1,0 +1,64 @@
+{
+  "phase": 2,
+  "title": "MLP, Backpropagation & Activation Functions",
+  "notebook": "02_phase2_mlp_backprop.ipynb",
+  "checks_passed": 8,
+  "checks_total": 8,
+  "score": 100.0,
+  "checks": [
+    {
+      "check": "MLP defined (input/hidden/output, feedforward, lower/upper layers, DNN) and the 5-step backprop walkthrough written in order",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Reverse-mode autodiff explained (one loss, many parameters)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Hand-written NumPy backprop matches the numerical gradient",
+      "passed": true,
+      "detail": "max relative error 4.6e-10"
+    },
+    {
+      "check": "Hand-written NumPy backprop matches TensorFlow autodiff",
+      "passed": true,
+      "detail": "max abs diff 3.3e-16"
+    },
+    {
+      "check": "Symmetry breaking demonstrated: identical initialisation leaves all hidden units identical; random init trains the network",
+      "passed": true,
+      "detail": "random 96.2% vs identical 87.8%"
+    },
+    {
+      "check": "Step \u2192 logistic replacement explained (zero derivative of step); sigmoid / tanh / ReLU formulas, tanh = 2\u03c3(2z) \u2212 1 verified",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "'Linear \u2218 linear = linear' proved: f(g(x)) = 10x + 1 and a 5-layer linear stack collapses to one affine map",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Universal-approximation intuition shown: fit error falls as hidden width grows",
+      "passed": true,
+      "detail": "{1: 0.6037, 2: 0.4358, 4: 0.3478, 8: 0.1211, 16: 0.0489, 64: 0.0452}"
+    }
+  ],
+  "metrics": {
+    "grad check max rel error": 4.646034781866238e-10,
+    "random-init accuracy": 0.9625,
+    "identical-init accuracy": 0.8775,
+    "approximation MSE by width": {
+      "1": 0.60366,
+      "2": 0.4358,
+      "4": 0.34777,
+      "8": 0.12112,
+      "16": 0.04891,
+      "64": 0.04521
+    }
+  },
+  "saved_at": "2026-10-16 02:12:13"
+}

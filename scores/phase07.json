@@ -1,0 +1,71 @@
+{
+  "phase": 7,
+  "title": "Optimizers & Learning-Rate Schedules",
+  "notebook": "07_phase7_optimizers_schedules.ipynb",
+  "checks_passed": 7,
+  "checks_total": 7,
+  "score": 100.0,
+  "checks": [
+    {
+      "check": "NumPy update rules for SGD, Momentum, Nesterov, AdaGrad, RMSProp, Adam; NumPy Adam equals Keras Adam",
+      "passed": true,
+      "detail": "max diff 1.2e-05"
+    },
+    {
+      "check": "All adaptive/momentum methods beat plain SGD on the ill-conditioned valley loss",
+      "passed": true,
+      "detail": "{'SGD': '2.1e-01', 'Momentum': '1.9e-02', 'Nesterov': '2.4e-03', 'AdaGrad': '3.8e-01', 'RMSProp': '8.5e-04', 'Adam': '2.4e-03'}"
+    },
+    {
+      "check": "Seven optimizers compared on the BN model with validation-loss plot, epochs-to-85 % and time/epoch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Best optimizer clearly beats plain SGD after 12 epochs",
+      "passed": true,
+      "detail": "0.8868 vs 0.8764"
+    },
+    {
+      "check": "Five schedules + 1cycle compared; lr curves plotted; 1cycle implemented with momentum cycling",
+      "passed": true,
+      "detail": "{'constant 0.01': 0.88, 'power decay (1/(1+t/5))': 0.888, 'exponential (0.02\u00b70.1^(e/15))': 0.8874, 'piecewise (0.02/0.005/0.001)': 0.8894, 'ReduceLROnPlateau \u00d70.5': 0.8914, '1cycle (0.005\u21920.05\u21920.0005)': 0.8994}"
+    },
+    {
+      "check": "LR finder: exponential sweep, loss-vs-lr curve, suggested lr below the loss minimum",
+      "passed": true,
+      "detail": "min 0.0871, suggested 0.00871"
+    },
+    {
+      "check": "Recommendation paragraph generated from the measured numbers",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "metrics": {
+    "opt SGD 0.01 | val acc": 0.8764,
+    "opt SGD 0.01 | sec/epoch": 6.23,
+    "opt Momentum 0.9 | val acc": 0.8804,
+    "opt Momentum 0.9 | sec/epoch": 6.57,
+    "opt Nesterov 0.9 | val acc": 0.8812,
+    "opt Nesterov 0.9 | sec/epoch": 7.35,
+    "opt AdaGrad 0.01 | val acc": 0.8818,
+    "opt AdaGrad 0.01 | sec/epoch": 8.08,
+    "opt RMSProp 0.001 | val acc": 0.8718,
+    "opt RMSProp 0.001 | sec/epoch": 8.09,
+    "opt Adam 0.001 | val acc": 0.8816,
+    "opt Adam 0.001 | sec/epoch": 8.6,
+    "opt Nadam 0.001 | val acc": 0.8868,
+    "opt Nadam 0.001 | sec/epoch": 9.13,
+    "sched constant 0.01 | val acc": 0.88,
+    "sched power decay (1/(1+t/5)) | val acc": 0.888,
+    "sched exponential (0.02\u00b70.1^(e/15)) | val acc": 0.8874,
+    "sched piecewise (0.02/0.005/0.001) | val acc": 0.8894,
+    "sched ReduceLROnPlateau \u00d70.5 | val acc": 0.8914,
+    "sched 1cycle (0.005\u21920.05\u21920.0005) | val acc": 0.8994,
+    "lr finder suggested": 0.008709635899560936,
+    "best optimizer": "Nadam 0.001",
+    "best schedule": "1cycle (0.005\u21920.05\u21920.0005)"
+  },
+  "saved_at": "2026-10-16 09:04:37"
+}

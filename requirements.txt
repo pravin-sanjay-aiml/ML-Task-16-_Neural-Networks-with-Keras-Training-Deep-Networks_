@@ -1,0 +1,11 @@
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+tensorflow
+scikeras
+tensorboard
+jupyter
+nbconvert
+nbformat
